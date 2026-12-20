@@ -116,9 +116,13 @@ export default function ProjectsEditor({ initial, sha, rawBase, catalog }: { ini
               />
               <TextField label="Address" hint="Lowercase letters, numbers and dashes" value={project.slug} onChange={(slug) => update(index, { slug: slug.toLowerCase() })} />
               <TextField label="Live link" type="url" value={project.liveLink} onChange={(liveLink) => update(index, { liveLink: liveLink.trim() })} />
-              <TextField label="GitHub link" type="url" value={project.githubLink} onChange={(githubLink) => update(index, { githubLink: githubLink.trim() })} />
+              <TextField label="GitHub link" hint="Leave empty if the repository is private." type="url" value={project.githubLink} onChange={(githubLink) => update(index, { githubLink: githubLink.trim() })} />
+              {project.playStoreLink !== undefined && (
+                <TextField label="Play Store link" hint="Leave empty to show “Coming soon”." type="url" value={project.playStoreLink} onChange={(playStoreLink) => update(index, { playStoreLink: playStoreLink.trim() })} />
+              )}
             </div>
             <Check label="Featured: the Home tile and first in line for a large panel" checked={project.featured} onChange={(featured) => update(index, { featured })} />
+            <Check label="Android app: show a Google Play tile" checked={project.playStoreLink !== undefined} onChange={(isApp) => update(index, { playStoreLink: isApp ? "" : undefined })} />
             <TextArea label="Short description" value={project.shortDescription} onChange={(shortDescription) => update(index, { shortDescription })} />
 
             <Screens project={project} onChange={(patch) => update(index, patch)} />

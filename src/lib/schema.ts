@@ -99,7 +99,10 @@ export const projectSchema = z.object({
   shortDescription: required(300),
   thumbnail: localImage,
   liveLink: safeUrl,
-  githubLink: safeUrl,
+  /** Empty when the repository is private. */
+  githubLink: z.union([safeUrl, z.literal("")]),
+  /** Android apps only: empty shows "Coming soon" until the Play Store link is added. */
+  playStoreLink: z.union([safeUrl, z.literal("")]).optional(),
   techStack: z.array(required(40)).max(30),
   features: z.array(required(200)).max(20),
   intro: z.array(required(800)).max(6),

@@ -91,7 +91,7 @@ export default function Home() {
               height={750}
               priority
               sizes="(min-width: 1024px) 40vw, 100vw"
-              className="absolute -top-[11%] left-0 h-[124%] w-full max-w-none object-cover object-left-top"
+              className="absolute inset-0 h-full w-full object-cover object-left-top"
             />
           </span>
         </Tile>

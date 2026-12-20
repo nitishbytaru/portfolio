@@ -29,12 +29,12 @@ const SectionTitle = ({ children }: { children: React.ReactNode }) => (
 
 const FEATURE_ICONS: [RegExp, LucideIcon][] = [
   [/messag|chat|discussion|comment/i, MessageCircle],
-  [/notif|alert/i, Bell],
+  [/notif|alert|remind/i, Bell],
   [/privacy|anonym|block|secure|protect/i, Shield],
   [/login|auth|jwt|session|registration/i, Lock],
   [/upload|image load|cloudinary/i, Upload],
   [/photo|camera|disease|image/i, Camera],
-  [/budget|expense|income|finance|market/i, Wallet],
+  [/budget|expense|income|finance|market|spend|afford|\bbills?\b/i, Wallet],
   [/chart|statistic|predict|analy|yield/i, ChartColumn],
   [/profile|user|friend/i, User],
   [/search|browse|discover/i, Search],
@@ -42,7 +42,7 @@ const FEATURE_ICONS: [RegExp, LucideIcon][] = [
   [/crop|soil|plant|farm|agri/i, Leaf],
   [/mobile|react native|navigation|flexbox|responsive/i, Smartphone],
   [/like|favou?rite|feed|stor(y|ies)|reel/i, Heart],
-  [/real-?time|fast|state|cach/i, Zap],
+  [/real-?time|fast|state|cach|offline|sync/i, Zap],
 ];
 
 const featureIcon = (feature: string) => FEATURE_ICONS.find(([pattern]) => pattern.test(feature))?.[1] ?? Check;
@@ -64,7 +64,7 @@ const ProjectLayout: React.FC<ProjectLayoutProps> = ({ project, index: currentIn
 
       <div className="enter-detail grid gap-4 max-md:grid-cols-2 max-md:gap-2 lg:grid-cols-12 lg:gap-5">
         {/* Screens */}
-        <Tile as="section" id="screens" aria-label={`${project.title} screenshots`} tone={heroTone} className="p-3 max-md:col-span-2 sm:p-4 lg:col-span-8">
+        <Tile as="section" id="screens" aria-label={`${project.title} screenshots`} tone={heroTone} className="p-3 max-md:col-span-2 sm:p-4 lg:col-span-8 lg:!flex lg:flex-col lg:justify-center">
           <ScreenDeck title={project.title} images={images} />
         </Tile>
 

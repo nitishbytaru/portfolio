@@ -94,6 +94,14 @@ function getTechIconUrl(tech: string): { url: string } | null {
       return { url: "https://cdn.simpleicons.org/axios/5A29E4" };
     case "i18next":
       return { url: "https://cdn.simpleicons.org/i18next/26A69A" };
+    case "supabase":
+      return { url: "https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/supabase/supabase-original.svg" };
+    case "postgresql":
+      return { url: "https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/postgresql/postgresql-original.svg" };
+    case "firebase":
+      return { url: "https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/firebase/firebase-original.svg" };
+    case "astro":
+      return { url: "https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/astro/astro-original.svg" };
     case "context api":
       return { url: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg" };
     default:

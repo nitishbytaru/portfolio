@@ -13,6 +13,3 @@ Only real numbers and claims from the site's data. Never invent awards, clients,
 
 ## Brand commitments
 Visual direction is pinned by the owner's reference image, `ref/image.png`: a framed board of saturated color tiles with a giant wordmark. Single fixed theme, no theme switching.
-
-## Register
-Portfolio surfaces: Persuade on Home, Experience on project pages. Platform: web.

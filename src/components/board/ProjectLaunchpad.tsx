@@ -2,7 +2,7 @@
 
 import React, { useCallback, useEffect, useState } from "react";
 import Image from "next/image";
-import { ArrowUpRight, Code2, GitBranch, GitCommitHorizontal, Github, Globe, Images, Linkedin, LucideIcon, Rocket } from "lucide-react";
+import { ArrowUpRight, Code2, GitBranch, GitCommitHorizontal, Github, Globe, Images, Linkedin, Lock, LucideIcon, Rocket } from "lucide-react";
 import type { Project } from "@/lib/schema";
 import { TechIcon } from "@/components/ui/TechIcon";
 import Odometer from "@/components/board/Odometer";
@@ -104,7 +104,9 @@ interface LaunchpadProps {
 export default function ProjectLaunchpad({ project, images, featureIcons, heroTone }: LaunchpadProps) {
   const isLinkedIn = project.liveLink?.includes("linkedin.com");
   const address = useTyped(hostOf(project.liveLink));
-  const repo = useTyped(repoPathOf(project.githubLink));
+  const isPrivate = !project.githubLink;
+  const isApp = project.playStoreLink !== undefined;
+  const repo = useTyped(isPrivate ? "Private repository" : repoPathOf(project.githubLink));
   const [previewing, setPreviewing] = useState(false);
   const [screen, setScreen] = useState(0);
   const previews = images.slice(0, PREVIEW_SCREENS);
@@ -188,7 +190,7 @@ export default function ProjectLaunchpad({ project, images, featureIcons, heroTo
           </span>
         </span>
         <span className="relative z-10 mr-[32%] block max-md:mr-0 transition-colors delay-100 duration-300 motion-safe:group-hover:text-white">
-          <WaveTitle text={isLinkedIn ? "LinkedIn Post" : "Live Demo"} className="wide block text-4xl font-extrabold leading-[1.05] max-md:text-xl" />
+          <WaveTitle text={isLinkedIn ? "LinkedIn Post" : isApp ? "Website" : "Live Demo"} className="wide block text-4xl font-extrabold leading-[1.05] max-md:text-xl" />
           {(isLinkedIn || host) && (
             <span className="mt-2 flex items-center gap-1.5 text-sm font-semibold max-md:mt-1 max-md:text-xs">
               {isLinkedIn ? (
@@ -203,14 +205,11 @@ export default function ProjectLaunchpad({ project, images, featureIcons, heroTo
       </a>
 
       <Tile
-        as="a"
-        href={project.githubLink}
-        target="_blank"
-        rel="noopener noreferrer"
+        {...(isPrivate ? { as: "div" } : { as: "a", href: project.githubLink, target: "_blank", rel: "noopener noreferrer" })}
         tone="iris"
-        corner
+        corner={!isPrivate}
         onPointerEnter={repo.replay}
-        className="group flex min-h-[204px] flex-1 flex-col justify-between gap-5 p-6 max-md:min-h-32 max-md:gap-2 max-md:p-3 motion-safe:transition-colors motion-safe:duration-300 hover:!bg-indigo"
+        className={`group flex min-h-[204px] flex-1 flex-col justify-between gap-5 p-6 max-md:min-h-32 max-md:gap-2 max-md:p-3 motion-safe:transition-colors motion-safe:duration-300 ${isPrivate ? "" : "hover:!bg-indigo"}`}
       >
         <Github aria-hidden="true" className="absolute -bottom-8 -right-6 h-44 w-44 text-white/20 transition-transform duration-500 ease-out group-hover:-rotate-12 group-hover:scale-110" />
         {FLOATING_ICONS.map((Icon, index) => (
@@ -222,12 +221,13 @@ export default function ProjectLaunchpad({ project, images, featureIcons, heroTo
           />
         ))}
         <AddressBar
-          icon={<Github className="h-4 w-4 shrink-0" />}
+          icon={isPrivate ? <Lock className="h-4 w-4 shrink-0" /> : <Github className="h-4 w-4 shrink-0" />}
           typed={repo.typed}
           done={repo.done}
           sweep="bg-amber"
           className="mr-8 max-md:mr-4"
         />
+        {isPrivate && <span className="sr-only">Private repository</span>}
         <span className="relative z-10 block">
           <WaveTitle text="Source Code" className="wide block text-3xl font-extrabold leading-[1.05] max-md:text-xl" />
           {layers.length > 0 && (
@@ -245,6 +245,22 @@ export default function ProjectLaunchpad({ project, images, featureIcons, heroTo
           )}
         </span>
       </Tile>
+
+      {isApp && (
+        <Tile
+          {...(project.playStoreLink ? { as: "a", href: project.playStoreLink, target: "_blank", rel: "noopener noreferrer" } : { as: "div" })}
+          tone="black"
+          className="group col-span-2 !flex min-h-16 items-center gap-3 px-6 py-3 max-md:min-h-14 max-md:px-3"
+        >
+          <TechIcon name="Google Play" icon="si:googleplay" sizeClassName="h-7 w-7" className="brightness-0 invert" />
+          <span className="wide min-w-0 flex-1 text-xl font-extrabold leading-tight max-md:text-base">Google Play</span>
+          {project.playStoreLink ? (
+            <ArrowUpRight className="h-6 w-6 shrink-0 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden="true" />
+          ) : (
+            <span className="shrink-0 rounded-full bg-amber px-3 py-1 text-sm font-semibold text-ink">Coming soon</span>
+          )}
+        </Tile>
+      )}
 
       <div className="col-span-2 grid grid-cols-3 overflow-hidden rounded-[20px]">
         {facts.map((fact, index) => (

@@ -1,42 +1,103 @@
 [
   {
+    "id": "spendpilot",
+    "visible": true,
+    "featured": true,
+    "slug": "spendpilot",
+    "title": "spendpilot",
+    "shortDescription": "An Android budgeting app that shows what's really free to spend, with an AI co-pilot.",
+    "thumbnail": "/spendpilot/overview.webp",
+    "liveLink": "https://spendpilot.space/",
+    "githubLink": "",
+    "playStoreLink": "",
+    "techStack": [
+      "React Native",
+      "TypeScript",
+      "Supabase",
+      "PostgreSQL",
+      "SQLite",
+      "Firebase",
+      "Astro"
+    ],
+    "features": [
+      "One honest number: what's free to spend after bills, card dues and savings",
+      "Log spending by typing it to Otto, the AI co-pilot",
+      "Ask \"can I afford it?\" and see how the answer was worked out",
+      "Bills, installments, loans and card dues in one tab",
+      "Budgets, goals and an emergency fund",
+      "Add entries offline and sync when you're back",
+      "Reminders before something is due",
+      "No bank login, and your texts are never read"
+    ],
+    "intro": [
+      "spendpilot is an Android budgeting app built around one number: the money that is really free to spend once bills, card dues and savings are taken out.",
+      "You type something like \"coffee 4.50 and lunch 12 yesterday\" and Otto, an owl co-pilot, turns it into dated entries to check and save. The numbers come from the app's own calculators, and the AI never gets your name, email or account numbers."
+    ],
+    "note": "In closed testing on Google Play since December 2026. The website has a sample you can try in the browser and a waitlist.",
+    "technologiesUsed": {
+      "Mobile": "React Native, TypeScript, Zustand, TanStack Query",
+      "Backend": "Supabase (Auth and Edge Functions), TypeScript",
+      "Database": "PostgreSQL, SQLite (on the phone)",
+      "AI": "Groq",
+      "Notifications": "Firebase (Cloud Messaging)",
+      "Website": "Astro"
+    },
+    "deployment": {
+      "Website": "Cloudflare Pages",
+      "App": "Google Play (closed testing)",
+      "Backend": "Supabase"
+    },
+    "images": [
+      "/spendpilot/overview.webp",
+      "/spendpilot/free-to-spend.webp",
+      "/spendpilot/otto.webp",
+      "/spendpilot/activity.webp",
+      "/spendpilot/plan-and-bills.webp"
+    ]
+  },
+  {
     "id": "echorealm",
     "visible": true,
     "featured": true,
     "slug": "echorealm",
     "title": "EchoRealm",
-    "shortDescription": "A dynamic social web app connecting people through real-time messaging, community chats, and anonymous interactions.",
-    "thumbnail": "/echorealm/thumbnail/13.jpeg",
+    "shortDescription": "A playful social web app with private and group chats, one public room, and short notes you can send anonymously, all in real time.",
+    "thumbnail": "/echorealm/dark-echolink.webp",
     "liveLink": "https://echorealm24.vercel.app/",
     "githubLink": "https://github.com/nitishbytaru/EchoRealm",
     "techStack": [
+      "Next.js",
       "React",
+      "TypeScript",
+      "Socket.io",
       "Redux",
+      "Tailwind CSS",
       "Node.js",
       "Express.js",
       "MongoDB",
-      "Socket.io",
-      "Tailwind CSS"
+      "Cloudinary"
     ],
     "features": [
-      "Real-time direct and group messaging (EchoLink)",
-      "Community discussions (Shout)",
-      "Random message sharing (Mumble)",
-      "Anonymous mode for privacy",
-      "Real-time notifications for chats, mumbles, and friend requests",
-      "Privacy controls like blocking users",
-      "User profile with friends and likes statistics"
+      "Real-time private and group chats (EchoLink)",
+      "One public room with @mentions and images (EchoShout)",
+      "Short notes to one person, signed or anonymous (EchoMumble)",
+      "Pin up to 4 Mumbles to your profile and collect likes",
+      "Friend requests, user search and blocking",
+      "Live notification badges for chats, Mumbles and friend requests",
+      "Neo-brutalist interface with light and dark themes",
+      "Responsive layout with a bottom navigation bar on phones"
     ],
     "intro": [
-      "EchoRealm is a cutting-edge social web application that connects users through direct messaging, group interactions, and dynamic community discussions.",
-      "With multiple interactive modes (EchoLink, Shout, and Mumble) and private security controls, it offers a secure, instant communication environment."
+      "EchoRealm is a social web app with three ways to talk: EchoLink for private and group chats, EchoShout for one public room, and EchoMumble for short notes.",
+      "The client was migrated from Vite to the Next.js App Router with TypeScript, then redesigned in a neo-brutalist style with thick outlines, hard offset shadows, flat color, and light and dark themes."
     ],
-    "note": "Built with React, Redux, TailwindCSS, Node.js, Express.js, MongoDB, and Socket.io. Deployed on Vercel.",
+    "note": "Built with Next.js, React, TypeScript, Redux Toolkit and Tailwind CSS on the client, and Node.js, Express.js, MongoDB and Socket.io on the server.",
     "technologiesUsed": {
-      "Frontend": "React.js, Redux, Tailwind CSS, Vite.js",
-      "Backend": "Node.js, Express.js",
-      "Database": "MongoDB",
-      "RealTime": "Socket.io"
+      "Frontend": "Next.js, React.js, TypeScript, Redux Toolkit, Tailwind CSS, shadcn/ui",
+      "Backend": "Node.js, Express.js, JWT",
+      "Database": "MongoDB (via Mongoose)",
+      "RealTime": "Socket.io",
+      "File_Storage": "Cloudinary"
     },
     "deployment": {
       "Frontend": "Vercel",
@@ -44,19 +105,14 @@
       "Database": "MongoDB Atlas"
     },
     "images": [
-      "/echorealm/thumbnail/13.jpeg",
-      "/echorealm/1.jpeg",
-      "/echorealm/2.jpeg",
-      "/echorealm/3.jpeg",
-      "/echorealm/4.jpeg",
-      "/echorealm/5.jpeg",
-      "/echorealm/6.jpeg",
-      "/echorealm/7.jpeg",
-      "/echorealm/8.jpeg",
-      "/echorealm/9.jpeg",
-      "/echorealm/10.jpeg",
-      "/echorealm/11.jpeg",
-      "/echorealm/12.jpeg"
+      "/echorealm/dark-echolink.webp",
+      "/echorealm/dark-echoshout.webp",
+      "/echorealm/dark-echomumble.webp",
+      "/echorealm/dark-group-chat.webp",
+      "/echorealm/dark-friends.webp",
+      "/echorealm/dark-profile.webp",
+      "/echorealm/dark-landing.webp",
+      "/echorealm/dark-login.webp"
     ]
   },
   {
