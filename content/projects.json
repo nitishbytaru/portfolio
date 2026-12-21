@@ -56,6 +56,74 @@
     ]
   },
   {
+    "id": "progresshub",
+    "visible": true,
+    "featured": true,
+    "slug": "progresshub",
+    "title": "progresshub",
+    "shortDescription": "Two trackers under one account: X impressions on the road to 500K, and training, weight and food. On the web, with an Android app on the way.",
+    "thumbnail": "/progresshub/hub.webp",
+    "liveLink": "https://progresshub.space/",
+    "githubLink": "https://github.com/nitishbytaru/progresshub",
+    "playStoreLink": "",
+    "apps": [
+      {
+        "name": "progresshub X",
+        "description": "Log your X impressions once a day, see when you could reach 500K, and race other creators to the same finish line.",
+        "link": "https://x.progresshub.space/"
+      },
+      {
+        "name": "progresshub Fit",
+        "description": "Log your weight, workouts and meals, and plan the week with Dumbo, an AI coach.",
+        "link": "https://fit.progresshub.space/"
+      }
+    ],
+    "techStack": [
+      "Next.js",
+      "React Native",
+      "TypeScript",
+      "React",
+      "Tailwind CSS",
+      "Supabase",
+      "PostgreSQL"
+    ],
+    "features": [
+      "One account for both products, on the web and Android",
+      "X: 7 and 28-day pace with an estimated date for reaching 500K",
+      "X: a public leaderboard where everyone has the same goal",
+      "X: progress cards to post",
+      "Fit: weigh-ins, gym days, and sets with last time's numbers filled in",
+      "Fit: a food diary with calorie and protein targets",
+      "Fit: weekly plans and chat with Dumbo, the AI coach",
+      "Telegram bots to log by sending a message"
+    ],
+    "intro": [
+      "progresshub is two products behind one login. progresshub X tracks a creator's X impressions toward a fixed goal of 500K. progresshub Fit tracks training, weight and food.",
+      "On the web, each product has its own address and design. The Android app holds both, with a switch to move between them. The website and the app share one Supabase backend, so a log saved on one shows up on the other."
+    ],
+    "note": "The website is live. The Android app is built but not on Google Play yet. X totals are typed in by hand, and the 500K date is an estimate.",
+    "technologiesUsed": {
+      "Website": "Next.js, React, TypeScript, Tailwind CSS, shadcn/ui",
+      "Mobile": "React Native, TypeScript",
+      "Backend": "Supabase (Auth and Row Level Security), Next.js (API routes)",
+      "Database": "PostgreSQL",
+      "AI": "Groq"
+    },
+    "deployment": {
+      "Website": "Vercel",
+      "Backend": "Supabase"
+    },
+    "images": [
+      "/progresshub/hub.webp",
+      "/progresshub/x-landing.webp",
+      "/progresshub/x-analytics.webp",
+      "/progresshub/x-leaderboard.webp",
+      "/progresshub/fit-landing.webp",
+      "/progresshub/fit-log.webp",
+      "/progresshub/fit-telegram.webp"
+    ]
+  },
+  {
     "id": "echorealm",
     "visible": true,
     "featured": true,

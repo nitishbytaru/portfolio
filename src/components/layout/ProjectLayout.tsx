@@ -3,12 +3,13 @@
 import React, { useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowLeft, ArrowRight, Bell, Camera, ChartColumn, Check, Globe, Heart, LayoutGrid, Leaf, Lock, LucideIcon, MessageCircle, Search, Shield, Smartphone, Upload, User, Wallet, Zap } from "lucide-react";
+import { ArrowLeft, ArrowRight, Bell, Camera, ChartColumn, Check, Dumbbell, Globe, Heart, LayoutGrid, Leaf, Lock, LucideIcon, MessageCircle, Search, Shield, Smartphone, Trophy, Upload, User, Utensils, Wallet, Zap } from "lucide-react";
 import type { Project } from "@/lib/schema";
 import Tile, { TileTone } from "../board/Tile";
 import Wordmark from "../board/Wordmark";
 import ScreenDeck from "../board/ScreenDeck";
 import ProjectLaunchpad from "../board/ProjectLaunchpad";
+import ProjectApps from "../board/ProjectApps";
 import { AboutTile, BuiltTile, FeaturesTile, StackTile } from "../board/ProjectStory";
 
 type Neighbour = Pick<Project, "slug" | "title" | "thumbnail"> | null;
@@ -43,6 +44,9 @@ const FEATURE_ICONS: [RegExp, LucideIcon][] = [
   [/mobile|react native|navigation|flexbox|responsive/i, Smartphone],
   [/like|favou?rite|feed|stor(y|ies)|reel/i, Heart],
   [/real-?time|fast|state|cach|offline|sync/i, Zap],
+  [/leaderboard/i, Trophy],
+  [/gym|workout/i, Dumbbell],
+  [/food|calorie/i, Utensils],
 ];
 
 const featureIcon = (feature: string) => FEATURE_ICONS.find(([pattern]) => pattern.test(feature))?.[1] ?? Check;
@@ -75,6 +79,8 @@ const ProjectLayout: React.FC<ProjectLayoutProps> = ({ project, index: currentIn
           featureIcons={Array.from(new Set(project.features.map(featureIcon)))}
           heroTone={heroTone}
         />
+
+        <ProjectApps project={project} />
 
         {/* Story */}
         <AboutTile project={project} />
