@@ -7,6 +7,8 @@ import { ArrowLeft, ArrowRight, Pause, Play } from "lucide-react";
 interface ScreenDeckProps {
   title: string;
   images: string[];
+  /** On a dark tile: light controls, and an edge around dark screenshots. */
+  dark?: boolean;
 }
 
 const SLIDE_MS = 5000;
@@ -19,7 +21,8 @@ const loopOffset = (index: number, active: number, total: number) => {
   return offset;
 };
 
-export default function ScreenDeck({ title, images }: ScreenDeckProps) {
+export default function ScreenDeck({ title, images, dark = false }: ScreenDeckProps) {
+  const arrow = `flex h-11 w-11 items-center justify-center rounded-full ${dark ? "bg-white text-ink" : "bg-ink text-white"}`;
   const [active, setActive] = useState(0);
   const [paused, setPaused] = useState(false);
   const dragStart = useRef<number | null>(null);
@@ -81,7 +84,7 @@ export default function ScreenDeck({ title, images }: ScreenDeckProps) {
               onClick={() => offset !== 0 && setActive(index)}
               className={`absolute left-1/2 top-1/2 aspect-[16/10] w-[86%] overflow-hidden sm:w-[74%] rounded-xl bg-ink shadow-[0_24px_40px_-16px_rgb(0_0_0/0.55)] motion-safe:transition-[transform,opacity,filter] motion-safe:duration-700 motion-safe:ease-[cubic-bezier(0.16,1,0.3,1)] ${
                 offset === 0 ? "" : "cursor-pointer"
-              }`}
+              } ${dark ? "ring-1 ring-white/30" : ""}`}
               style={{
                 transform: `translate(-50%, -50%) translateX(${offset * 46}%) translateZ(${distance * -170}px) rotateY(${offset * -26}deg)`,
                 opacity: distance > 2 ? 0 : distance === 2 ? 0.55 : 1,
@@ -108,8 +111,8 @@ export default function ScreenDeck({ title, images }: ScreenDeckProps) {
           <p aria-live={paused ? "polite" : "off"} className="wide w-16 shrink-0 text-sm font-bold">
             {active + 1} / {total}
           </p>
-          <span aria-hidden="true" className="block h-1.5 min-w-0 flex-1 overflow-hidden rounded-full bg-ink/20 sm:hidden">
-            <span className="block h-full rounded-full bg-indigo motion-safe:transition-[width] motion-safe:duration-500" style={{ width: `${((active + 1) / total) * 100}%` }} />
+          <span aria-hidden="true" className={`block h-1.5 min-w-0 flex-1 overflow-hidden rounded-full sm:hidden ${dark ? "bg-white/30" : "bg-ink/20"}`}>
+            <span className={`block h-full rounded-full motion-safe:transition-[width] motion-safe:duration-500 ${dark ? "bg-white" : "bg-indigo"}`} style={{ width: `${((active + 1) / total) * 100}%` }} />
           </span>
           <div className="hidden min-w-0 flex-1 gap-1 sm:flex">
             {images.map((src, index) => (
@@ -123,7 +126,7 @@ export default function ScreenDeck({ title, images }: ScreenDeckProps) {
               >
                 <span
                   className={`block w-full rounded-full motion-safe:transition-all motion-safe:duration-500 ${
-                    active === index ? "h-2.5 bg-ink" : "h-1 bg-ink/35 group-hover:bg-ink/70"
+                    active === index ? "h-2.5 bg-current" : "h-1 bg-current opacity-40 group-hover:opacity-70"
                   }`}
                 />
               </button>
@@ -144,10 +147,10 @@ export default function ScreenDeck({ title, images }: ScreenDeckProps) {
               </svg>
               {paused ? <Play className="h-4 w-4" aria-hidden="true" /> : <Pause className="h-4 w-4" aria-hidden="true" />}
             </button>
-            <button type="button" onClick={() => step(-1)} aria-label="Previous screenshot" className="flex h-11 w-11 items-center justify-center rounded-full bg-ink text-white">
+            <button type="button" onClick={() => step(-1)} aria-label="Previous screenshot" className={arrow}>
               <ArrowLeft className="h-5 w-5" aria-hidden="true" />
             </button>
-            <button type="button" onClick={() => step(1)} aria-label="Next screenshot" className="flex h-11 w-11 items-center justify-center rounded-full bg-ink text-white">
+            <button type="button" onClick={() => step(1)} aria-label="Next screenshot" className={arrow}>
               <ArrowRight className="h-5 w-5" aria-hidden="true" />
             </button>
           </div>

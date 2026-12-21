@@ -8,6 +8,7 @@ import { PreviewProvider, UploadButton, usePreviewSrc, useUploads } from "./imag
 import TechPicker from "./TechPicker";
 import LayersField from "./LayersField";
 import AppsField from "./AppsField";
+import ThemeField from "./ThemeField";
 import type { TechCatalog } from "@/lib/tech";
 
 // Same rotation as the public Projects board, so each project keeps its colour.
@@ -92,6 +93,7 @@ export default function ProjectsEditor({ initial, sha, rawBase, catalog }: { ini
             key={project.id}
             title={project.title}
             tone={PROJECT_TONES[index % PROJECT_TONES.length]}
+            color={project.theme?.background}
             subtitle={[`/projects/${project.slug || "…"}`, project.featured && "featured", !project.visible && "hidden"].filter(Boolean).join(" · ")}
             muted={!project.visible}
             open={open === project.id}
@@ -124,6 +126,7 @@ export default function ProjectsEditor({ initial, sha, rawBase, catalog }: { ini
             </div>
             <Check label="Featured: the Home tile and first in line for a large panel" checked={project.featured} onChange={(featured) => update(index, { featured })} />
             <Check label="Android app: show a Google Play tile" checked={project.playStoreLink !== undefined} onChange={(isApp) => update(index, { playStoreLink: isApp ? "" : undefined })} />
+            <ThemeField value={project.theme} onChange={(theme) => update(index, { theme })} />
             <AppsField value={project.apps} onChange={(apps) => update(index, { apps })} />
             <TextArea label="Short description" value={project.shortDescription} onChange={(shortDescription) => update(index, { shortDescription })} />
 

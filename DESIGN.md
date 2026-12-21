@@ -210,6 +210,8 @@ The contribution calendar steps through Page Gray, Pale Mint, Periwinkle Board, 
 
 **The Rotating Tones Rule.** Repeated tiles cycle through the tone set, so neighbors differ. No single hue owns a page's content grid.
 
+**The Project Theme Rule.** On the Projects page and behind a project's screenshots, a project may use its own background, accent and one drawing (`theme` in `content/projects.json`). Type, radius, layout and motion stay the board's. Text is black or white, whichever reaches 4.5:1. Projects without a theme rotate through the tile tones.
+
 ## Typography
 
 **Display Font:** Archivo variable at 125% width (with sans-serif)

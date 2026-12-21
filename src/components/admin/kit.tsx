@@ -157,14 +157,14 @@ export const move = <T,>(list: T[], from: number, to: number) => {
 export const replaceAt = <T,>(list: T[], index: number, item: T) => list.map((current, i) => (i === index ? item : current));
 
 /** A collapsible card for one item in a list. */
-export function ItemCard({ title, subtitle, muted, open, onOpen, tools, tone, children }: {
-  title: string; subtitle?: string; muted?: boolean; open: boolean; onOpen: (open: boolean) => void; tools: React.ReactNode; tone?: string; children: React.ReactNode;
+export function ItemCard({ title, subtitle, muted, open, onOpen, tools, tone, color, children }: {
+  title: string; subtitle?: string; muted?: boolean; open: boolean; onOpen: (open: boolean) => void; tools: React.ReactNode; tone?: string; color?: string; children: React.ReactNode;
 }) {
   return (
     <li className={`min-w-0 rounded-2xl border bg-night-panel p-3 transition-colors duration-150 sm:p-4 ${open ? "border-night-edge" : "border-night-line hover:border-night-edge"}`}>
       <div className="flex flex-wrap items-center justify-between gap-2">
         <button type="button" onClick={() => onOpen(!open)} aria-expanded={open} className={`flex min-h-11 min-w-[12rem] flex-1 items-center gap-3 rounded-xl text-left ${muted ? "opacity-55" : ""}`}>
-          {tone && <span aria-hidden="true" className={`h-3.5 w-3.5 shrink-0 rounded-full ${toneBg(tone)}`} />}
+          {tone && <span aria-hidden="true" className={`h-3.5 w-3.5 shrink-0 rounded-full ${toneBg(tone)} ${color ? "ring-1 ring-white/40" : ""}`} style={color ? { backgroundColor: color } : undefined} />}
           <span className="min-w-0">
             <span className="wide block truncate text-lg font-extrabold text-night-text">{title || "Untitled"}</span>
             {subtitle && <span className="block truncate text-sm text-night-faint">{subtitle}</span>}

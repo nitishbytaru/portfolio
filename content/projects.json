@@ -6,10 +6,15 @@
     "slug": "spendpilot",
     "title": "spendpilot",
     "shortDescription": "An Android budgeting app that shows what's really free to spend, with an AI co-pilot.",
-    "thumbnail": "/spendpilot/overview.webp",
+    "thumbnail": "/spendpilot/dark-overview.webp",
     "liveLink": "https://spendpilot.space/",
     "githubLink": "",
     "playStoreLink": "",
+    "theme": {
+      "background": "#AADBC4",
+      "accent": "#2F4F48",
+      "motif": "dial"
+    },
     "techStack": [
       "React Native",
       "TypeScript",
@@ -27,7 +32,8 @@
       "Budgets, goals and an emergency fund",
       "Add entries offline and sync when you're back",
       "Reminders before something is due",
-      "No bank login, and your texts are never read"
+      "No bank login, and your texts are never read",
+      "Light and dark themes"
     ],
     "intro": [
       "spendpilot is an Android budgeting app built around one number: the money that is really free to spend once bills, card dues and savings are taken out.",
@@ -48,11 +54,14 @@
       "Backend": "Supabase"
     },
     "images": [
-      "/spendpilot/overview.webp",
-      "/spendpilot/free-to-spend.webp",
-      "/spendpilot/otto.webp",
-      "/spendpilot/activity.webp",
-      "/spendpilot/plan-and-bills.webp"
+      "/spendpilot/dark-overview.webp",
+      "/spendpilot/light-and-dark.webp",
+      "/spendpilot/dark-free-to-spend.webp",
+      "/spendpilot/light-free-to-spend.webp",
+      "/spendpilot/dark-otto.webp",
+      "/spendpilot/light-plan-and-bills.webp",
+      "/spendpilot/dark-activity.webp",
+      "/spendpilot/dark-plan-and-bills.webp"
     ]
   },
   {
@@ -78,6 +87,11 @@
         "link": "https://fit.progresshub.space/"
       }
     ],
+    "theme": {
+      "background": "#000000",
+      "accent": "#BB6CFF",
+      "motif": "race"
+    },
     "techStack": [
       "Next.js",
       "React Native",
@@ -133,6 +147,11 @@
     "thumbnail": "/echorealm/dark-echolink.webp",
     "liveLink": "https://echorealm24.vercel.app/",
     "githubLink": "https://github.com/nitishbytaru/EchoRealm",
+    "theme": {
+      "background": "#FFD43B",
+      "accent": "#C07CF5",
+      "motif": "bubbles"
+    },
     "techStack": [
       "Next.js",
       "React",
@@ -193,6 +212,11 @@
     "thumbnail": "/agroguide/thumbnail/home.png",
     "liveLink": "https://agroguide.vercel.app/",
     "githubLink": "https://github.com/nitishbytaru/AgroGuide",
+    "theme": {
+      "background": "#FF7A33",
+      "accent": "#FFD0B0",
+      "motif": "leaves"
+    },
     "techStack": [
       "React",
       "Flask",
@@ -249,6 +273,11 @@
     "thumbnail": "/expensetracker/thumbnail/4.jpeg",
     "liveLink": "https://www.linkedin.com/posts/nitishbytaru_webdevelopment-reactjs-nodejs-ugcPost-7221061856231112704-po8f/?utm_source=share&utm_medium=member_desktop&rcm=ACoAAECYhy0BjTqW8NV_A7nTP6_KGN5tzcO2gqk",
     "githubLink": "https://lnkd.in/gM_AGjvj",
+    "theme": {
+      "background": "#2563EB",
+      "accent": "#4ADE80",
+      "motif": "bars"
+    },
     "techStack": [
       "React.js",
       "Context API",
@@ -314,6 +343,11 @@
     "thumbnail": "/recipeheaven/thumbnail/1.jpeg",
     "liveLink": "https://www.linkedin.com/posts/nitishbytaru_django-python-webdevelopment-ugcPost-7225117747255369728-zBy5/?utm_source=share&utm_medium=member_desktop&rcm=ACoAAECYhy0BjTqW8NV_A7nTP6_KGN5tzcO2gqk",
     "githubLink": "https://github.com/nitishbytaru/RecipeHaven",
+    "theme": {
+      "background": "#C92F3F",
+      "accent": "#FFC107",
+      "motif": "plate"
+    },
     "techStack": [
       "HTML",
       "CSS",
@@ -365,6 +399,11 @@
     "thumbnail": "/insta/thumbnail/1.png",
     "liveLink": "https://www.linkedin.com/posts/nitishbytaru_during-my-learning-journey-at-evaluate-health-activity-7394217921595523072-PPrk?utm_source=share&utm_medium=member_desktop&rcm=ACoAAECYhy0BjTqW8NV_A7nTP6_KGN5tzcO2gqk",
     "githubLink": "https://github.com/nitishbytaru/Instagram_UI_Clone",
+    "theme": {
+      "background": "#C8256B",
+      "accent": "#FEDA75",
+      "motif": "stories"
+    },
     "techStack": [
       "React Native",
       "Tailwind CSS"
