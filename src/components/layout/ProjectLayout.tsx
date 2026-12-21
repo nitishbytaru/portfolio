@@ -3,12 +3,14 @@
 import React, { useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowLeft, ArrowRight, Bell, Camera, ChartColumn, Check, Globe, Heart, LayoutGrid, Leaf, Lock, LucideIcon, MessageCircle, Search, Shield, Smartphone, Upload, User, Wallet, Zap } from "lucide-react";
+import { ArrowLeft, ArrowRight, Bell, Camera, ChartColumn, Check, Dumbbell, Globe, Heart, LayoutGrid, Leaf, Lock, LucideIcon, MessageCircle, Search, Shield, Smartphone, Trophy, Upload, User, Utensils, Wallet, Zap } from "lucide-react";
+import { isDark, themeStyle } from "@/lib/project-theme";
 import type { Project } from "@/lib/schema";
 import Tile, { TileTone } from "../board/Tile";
 import Wordmark from "../board/Wordmark";
 import ScreenDeck from "../board/ScreenDeck";
 import ProjectLaunchpad from "../board/ProjectLaunchpad";
+import ProjectApps from "../board/ProjectApps";
 import { AboutTile, BuiltTile, FeaturesTile, StackTile } from "../board/ProjectStory";
 
 type Neighbour = Pick<Project, "slug" | "title" | "thumbnail"> | null;
@@ -43,6 +45,9 @@ const FEATURE_ICONS: [RegExp, LucideIcon][] = [
   [/mobile|react native|navigation|flexbox|responsive/i, Smartphone],
   [/like|favou?rite|feed|stor(y|ies)|reel/i, Heart],
   [/real-?time|fast|state|cach|offline|sync/i, Zap],
+  [/leaderboard/i, Trophy],
+  [/gym|workout/i, Dumbbell],
+  [/food|calorie/i, Utensils],
 ];
 
 const featureIcon = (feature: string) => FEATURE_ICONS.find(([pattern]) => pattern.test(feature))?.[1] ?? Check;
@@ -64,8 +69,8 @@ const ProjectLayout: React.FC<ProjectLayoutProps> = ({ project, index: currentIn
 
       <div className="enter-detail grid gap-4 max-md:grid-cols-2 max-md:gap-2 lg:grid-cols-12 lg:gap-5">
         {/* Screens */}
-        <Tile as="section" id="screens" aria-label={`${project.title} screenshots`} tone={heroTone} className="p-3 max-md:col-span-2 sm:p-4 lg:col-span-8 lg:!flex lg:flex-col lg:justify-center">
-          <ScreenDeck title={project.title} images={images} />
+        <Tile as="section" id="screens" aria-label={`${project.title} screenshots`} tone={project.theme ? "plain" : heroTone} style={themeStyle(project.theme)} className="p-3 max-md:col-span-2 sm:p-4 lg:col-span-8 lg:!flex lg:flex-col lg:justify-center">
+          <ScreenDeck title={project.title} images={images} dark={!!project.theme && isDark(project.theme.background)} />
         </Tile>
 
         {/* Actions */}
@@ -75,6 +80,8 @@ const ProjectLayout: React.FC<ProjectLayoutProps> = ({ project, index: currentIn
           featureIcons={Array.from(new Set(project.features.map(featureIcon)))}
           heroTone={heroTone}
         />
+
+        <ProjectApps project={project} />
 
         {/* Story */}
         <AboutTile project={project} />

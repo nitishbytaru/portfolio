@@ -90,6 +90,24 @@ export const experienceFileSchema = z.array(experienceSchema).superRefine(unique
 
 const keyValues = z.record(required(40), required(200));
 
+/** One product inside a project that holds several, each with its own address. */
+export const projectAppSchema = z.object({
+  name: required(40),
+  description: required(200),
+  link: safeUrl,
+});
+
+/** Background drawing on a project's open card. */
+export const PROJECT_MOTIFS = ["none", "dial", "race", "bubbles", "leaves", "bars", "plate", "stories"] as const;
+
+const hexColor = z.string().regex(/^#[0-9a-f]{6}$/i, "Use a colour like #2F5048");
+
+export const projectThemeSchema = z.object({
+  background: hexColor,
+  accent: hexColor,
+  motif: z.enum(PROJECT_MOTIFS),
+});
+
 export const projectSchema = z.object({
   id,
   visible: z.boolean(),
@@ -103,6 +121,10 @@ export const projectSchema = z.object({
   githubLink: z.union([safeUrl, z.literal("")]),
   /** Android apps only: empty shows "Coming soon" until the Play Store link is added. */
   playStoreLink: z.union([safeUrl, z.literal("")]).optional(),
+  /** Only for projects made of several products. liveLink is then the page that leads to them all. */
+  apps: z.array(projectAppSchema).max(4).optional(),
+  /** The project's own colours. Without it, the card takes a board colour by position. */
+  theme: projectThemeSchema.optional(),
   techStack: z.array(required(40)).max(30),
   features: z.array(required(200)).max(20),
   intro: z.array(required(800)).max(6),
@@ -198,6 +220,8 @@ export const SCHEMAS = {
 export type Experience = z.infer<typeof experienceSchema>;
 export type Metric = z.infer<typeof metricSchema>;
 export type Project = z.infer<typeof projectSchema>;
+export type ProjectTheme = z.infer<typeof projectThemeSchema>;
+export type ProjectApp = z.infer<typeof projectAppSchema>;
 export type Skill = z.infer<typeof skillSchema>;
 export type SkillGroup = z.infer<typeof skillGroupSchema>;
 export type Resume = z.infer<typeof resumeFileSchema>;

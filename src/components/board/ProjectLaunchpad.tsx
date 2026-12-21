@@ -253,7 +253,10 @@ export default function ProjectLaunchpad({ project, images, featureIcons, heroTo
           className="group col-span-2 !flex min-h-16 items-center gap-3 px-6 py-3 max-md:min-h-14 max-md:px-3"
         >
           <TechIcon name="Google Play" icon="si:googleplay" sizeClassName="h-7 w-7" className="brightness-0 invert" />
-          <span className="wide min-w-0 flex-1 text-xl font-extrabold leading-tight max-md:text-base">Google Play</span>
+          <span className="min-w-0 flex-1">
+            <span className="wide block text-xl font-extrabold leading-tight max-md:text-base">Google Play</span>
+            {(project.apps?.length ?? 0) > 1 && <span className="block text-sm">{project.apps?.length === 2 ? "Both" : "All"} in one app</span>}
+          </span>
           {project.playStoreLink ? (
             <ArrowUpRight className="h-6 w-6 shrink-0 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden="true" />
           ) : (

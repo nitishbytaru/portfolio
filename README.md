@@ -84,6 +84,7 @@ Sign in at `/admin` with GitHub. Each save is **one commit** to this repo (`cont
 - **Resume and certificates** stay in Google Drive: share the PDF as "Anyone with the link" and paste the link. Share `https://<site>/resume` with recruiters: it always redirects to the active resume.
 - **Images** are resized and converted to WebP in the browser, then committed to `public/uploads/` with the save.
 - **Featured project**: the first featured project is the Home tile. Featured projects come first in the large panels on `/projects` (up to six); the rest go into a compact list.
+- **Projects with several apps**: `apps` (name, description, link) gives each product its own tile on the project page. `liveLink` is then the page that leads to them all.
 - Every content file is validated during the build. If a bad edit ever got through, the build fails and the live site stays on its last good version.
 
 The repo is public, so everything in `content/` and `public/uploads/` is visible, including hidden items and old resume links. To fully withdraw an old resume or certificate, delete it or turn off sharing in Google Drive.
