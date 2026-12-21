@@ -23,6 +23,7 @@ dist-ssr
 *.sln
 # Next.js build output
 .next
+next-env.d.ts
 
 /ref
 
