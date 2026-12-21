@@ -1,5 +1,26 @@
 [
   {
+    "id": "infosys-2026-08",
+    "visible": true,
+    "kind": "full_time",
+    "company": "Infosys",
+    "role": "System Engineer Trainee",
+    "location": "Hyderabad",
+    "start": "2026-08",
+    "end": "",
+    "typeLabel": "Technical Support",
+    "summaryLabel": "Dynamics 365 CE Platform",
+    "certificate": "",
+    "color": "periwinkle",
+    "points": [
+      "Provide technical support in the Microsoft unit, helping Dynamics 365 users with the issues they run into.",
+      "Work in the Customer Engagement (CE) Platform team, taking support tickets through to resolution.",
+      "Contact customers directly to understand their issues and resolve their tickets."
+    ],
+    "skills": ["Dynamics 365", "Customer Engagement (CE)", "Technical Support", "Ticket Resolution"],
+    "metrics": []
+  },
+  {
     "id": "infosys-2025-12",
     "visible": true,
     "kind": "internship",

@@ -172,7 +172,7 @@ const IdBadge = ({ item, accent, name, portrait }: { item: Experience; accent: s
             <div className="px-5 pb-5 pt-3">
               <p className="wide text-base font-extrabold leading-tight">{name}</p>
               <p className="mt-1 text-sm font-semibold">{item.role}</p>
-              <p className="mt-3 inline-flex items-center gap-1.5 text-sm"><MapPin className="h-4 w-4" aria-hidden="true" />{item.location}</p>
+              {item.location && <p className="mt-3 inline-flex items-center gap-1.5 text-sm"><MapPin className="h-4 w-4" aria-hidden="true" />{item.location}</p>}
               <p className="flex items-center justify-center gap-1.5 text-sm"><Calendar className="h-4 w-4" aria-hidden="true" />{rangeLabel(item.start, item.end)}</p>
               <div className="mt-4"><Barcode seed={item.company + item.role} /></div>
             </div>
@@ -183,54 +183,74 @@ const IdBadge = ({ item, accent, name, portrait }: { item: Experience; accent: s
   );
 };
 
-const STAMP_TILT = ["-4deg", "3deg", "2.5deg", "-3deg"];
+const RoleHeading = ({ role, datesOnPhoneOnly = false }: { role: Experience; datesOnPhoneOnly?: boolean }) => (
+  <>
+    <h2 className="wide text-[clamp(2rem,3.6vw,3.25rem)] font-extrabold leading-[1.05] max-md:text-xl">{role.role}</h2>
+    <p className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-xl font-bold max-md:mt-1 max-md:gap-x-2 max-md:text-sm">
+      {role.company}
+      {role.end === "" && <span className="rounded-full bg-indigo px-3 py-1 text-sm font-semibold text-white max-md:px-2 max-md:py-0.5 max-md:text-xs">Current</span>}
+    </p>
+    {(role.typeLabel || role.summaryLabel) && (
+      <p className="mt-2 font-medium max-md:mt-1 max-md:text-xs">{[role.typeLabel, role.summaryLabel].filter(Boolean).join(", ")}</p>
+    )}
+    <p className={`mt-1 font-medium max-md:text-xs ${datesOnPhoneOnly ? "md:hidden" : ""}`}>
+      {[role.location, rangeLabel(role.start, role.end)].filter(Boolean).join(", ")}
+    </p>
+  </>
+);
 
-const Stamps = ({ metrics }: { metrics: Metric[] }) => {
-  const ref = useRef<HTMLDListElement>(null);
-  const [state, setState] = useState("idle");
-
-  useLayoutEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: no-preference)").matches) setState("waiting");
-  }, []);
-
-  useEffect(() => {
-    if (state !== "waiting" || !ref.current) return;
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setState("in");
-          observer.disconnect();
-        }
-      },
-      { threshold: 0.25 }
-    );
-    observer.observe(ref.current);
-    return () => observer.disconnect();
-  }, [state]);
-
-  return (
-    <dl ref={ref} data-state={state} className="stamps grid grid-cols-1 gap-5 max-md:gap-1.5 lg:grid-cols-2">
-      {metrics.map((metric, index) => {
-        const Icon = METRIC_ICON[metric.icon] ?? Activity;
-        return (
-          <div
-            key={`${metric.label}-${index}`}
-            className="stamp flex cursor-default items-center gap-3 rounded-xl border-[3px] border-double border-indigo p-3 text-indigo max-md:gap-1.5 max-md:p-1.5 max-md:text-xs"
-            style={{ "--tilt": STAMP_TILT[index % STAMP_TILT.length], animationDelay: `${index * 170}ms` } as React.CSSProperties}
-          >
-            <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border-2 border-dashed border-indigo max-md:h-7 max-md:w-7">
-              <Icon className="h-5 w-5 max-md:h-3.5 max-md:w-3.5" aria-hidden="true" />
-            </span>
-            <span className="flex min-w-0 flex-col-reverse">
-              <dt className="text-sm max-md:text-xs">{metric.label}</dt>
-              <dd className="font-bold leading-tight">{metric.value}</dd>
-            </span>
-          </div>
-        );
-      })}
-    </dl>
+const SkillChips = ({ skills, hasTechIcon, className }: { skills: string[]; hasTechIcon: (name: string) => boolean; className: string }) =>
+  skills.length === 0 ? null : (
+    <ul aria-label="Skills applied" className={`flex flex-wrap gap-2 max-md:gap-1 ${className}`}>
+      {skills.map((skill, index) => (
+        <li
+          key={skill}
+          className={`pop-in inline-flex h-10 items-center gap-2 rounded-full bg-frame text-sm max-md:h-7 max-md:gap-1 max-md:text-xs font-semibold text-indigo transition-transform duration-200 hover:-translate-y-1 ${
+            hasTechIcon(skill) ? "pl-2 pr-3.5" : "px-3.5"
+          }`}
+          style={{ animationDelay: `${180 + index * 45}ms` }}
+        >
+          {hasTechIcon(skill) && <TechIcon name={skill} sizeClassName="w-4 h-4 md:w-6 md:h-6" />}
+          {skill}
+        </li>
+      ))}
+    </ul>
   );
+
+/** Freelance work: one sealed folder per project, filled from the role's metrics. */
+const Folders = ({ items }: { items: Metric[] }) => (
+  <ul aria-label="Projects" className="grid grid-cols-2 gap-6 max-md:gap-3">
+    {items.map((item, index) => {
+      const Icon = METRIC_ICON[item.icon] ?? Shield;
+      return (
+        <li key={`${item.label}-${index}`} className="pop-in group/folder relative pt-10 max-md:pt-6" style={{ animationDelay: `${180 + index * 120}ms` }}>
+          <span aria-hidden="true" className="absolute inset-x-6 top-0 flex h-24 flex-col gap-2 rounded-t-lg bg-white p-3 motion-safe:transition-transform motion-safe:duration-300 group-hover/folder:-translate-y-2 max-md:inset-x-3 max-md:h-16 max-md:gap-1.5 max-md:p-2">
+            <span className="h-2 w-3/5 rounded-sm bg-indigo max-md:h-1.5" />
+            <span className="h-2 w-4/5 rounded-sm bg-indigo max-md:h-1.5" />
+          </span>
+          <span aria-hidden="true" className="relative block h-5 w-2/5 rounded-t-xl bg-amber max-md:h-3.5" />
+          <span className="relative flex min-h-44 flex-col justify-between gap-4 rounded-b-2xl rounded-tr-2xl bg-amber p-5 text-indigo shadow-[0_18px_30px_-16px_rgb(46_42_92/0.55)] max-md:min-h-28 max-md:p-3">
+            <span className="wide text-2xl font-extrabold leading-tight max-md:text-base">{item.label}</span>
+            <span className="inline-flex max-w-full items-center gap-2 self-start rounded-full bg-indigo px-3.5 py-2 text-sm font-semibold text-white max-md:gap-1 max-md:px-2 max-md:py-1 max-md:text-xs">
+              <Icon className="h-4 w-4 shrink-0 max-md:h-3 max-md:w-3" aria-hidden="true" />
+              {item.value}
+            </span>
+          </span>
+        </li>
+      );
+    })}
+  </ul>
+);
+
+/** Internships add their certificate to the badge, freelance work shows folders, everything else is the badge alone. */
+const layoutFor = (item: Experience) => {
+  if (item.kind === "internship" && item.certificate) return "certificate";
+  if (item.kind === "freelance" && item.metrics.length > 0) return "folders";
+  return "badge";
 };
+
+/** "Trainee" from "System Engineer Trainee". */
+const shortRole = (role: string) => role.trim().split(/\s+/).at(-1) ?? role;
 
 interface ExperienceBoardProps {
   items: Experience[];
@@ -311,6 +331,7 @@ export default function ExperienceBoard({ items, keywords, today, name, portrait
   const safeActive = Math.min(active, items.length - 1);
   const role = items[safeActive];
   const accent = toneBg(role.color);
+  const layout = layoutFor(role);
   const behind = toneBg(items[Math.min(previous, items.length - 1)].color);
 
   return (
@@ -355,14 +376,18 @@ export default function ExperienceBoard({ items, keywords, today, name, portrait
                   key={item.id}
                   type="button"
                   aria-pressed={safeActive === index}
-                  aria-label={`${item.company}, ${rangeLabel(item.start, item.end)}`}
+                  aria-label={`${item.company}, ${item.role}, ${rangeLabel(item.start, item.end)}`}
                   onClick={() => choose(index, ((itemSpan.start + itemSpan.end) / 2 / ruler.months) * 100)}
                   style={{ gridColumn: `${itemSpan.start + 1} / ${itemSpan.end + 1}`, gridRow: itemSpan.lane + 1 }}
                   className={`min-h-11 truncate rounded-full px-3 text-sm font-bold motion-safe:transition-colors motion-safe:duration-300 ${
                     safeActive === index ? `${toneBg(item.color)} text-ink` : "bg-indigo-soft text-white"
                   }`}
                 >
-                  {item.company}
+                  {/* Phones have room for one word, so a repeated company shows the role instead. */}
+                  <span className="md:hidden">
+                    {items.filter((other) => other.company === item.company).length > 1 ? shortRole(item.role) : item.company}
+                  </span>
+                  <span className="max-md:hidden">{item.company} · {shortRole(item.role)}</span>
                 </button>
               );
             })}
@@ -379,55 +404,68 @@ export default function ExperienceBoard({ items, keywords, today, name, portrait
           className="wipe-in !text-indigo p-6 max-md:p-3 lg:p-10"
           style={{ "--wipe-x": `${origin}%` } as React.CSSProperties}
         >
-          <div className="grid gap-8 max-md:grid-cols-[150px_minmax(0,1fr)] max-md:gap-x-3 max-md:gap-y-3 md:grid-cols-[260px_minmax(0,1fr)] lg:grid-cols-[280px_minmax(0,1fr)] lg:gap-12">
-            <IdBadge item={role} accent={accent} name={name} portrait={portrait} />
-
-            <div className="min-w-0 max-md:contents">
-              <div className="min-w-0 self-center">
-              <h2 className="wide text-[clamp(2.25rem,5.4vw,5rem)] font-extrabold leading-none max-md:text-xl">{role.company}</h2>
-              <p className="mt-3 text-xl font-bold max-md:mt-1 max-md:text-sm">{role.role}</p>
-              {(role.typeLabel || role.summaryLabel) && (
-                <p className="mt-2 font-medium max-md:mt-1 max-md:text-xs">{[role.typeLabel, role.summaryLabel].filter(Boolean).join(", ")}</p>
-              )}
-              <p className="mt-1 text-xs font-medium md:hidden">{[role.location, rangeLabel(role.start, role.end)].filter(Boolean).join(", ")}</p>
+          {layout === "badge" && (
+            <div className="grid gap-8 max-md:grid-cols-[150px_minmax(0,1fr)] max-md:gap-x-3 max-md:gap-y-3 md:grid-cols-[260px_minmax(0,1fr)] lg:grid-cols-[280px_minmax(0,1fr)] lg:gap-12">
+              <IdBadge item={role} accent={accent} name={name} portrait={portrait} />
+              <div className="min-w-0 max-md:contents">
+                <div className="min-w-0 self-center">
+                  <RoleHeading role={role} datesOnPhoneOnly />
+                </div>
+                <SkillChips skills={role.skills} hasTechIcon={hasTechIcon} className="mt-5 max-md:col-span-2 max-md:mt-0" />
+                {role.points.length > 0 && (
+                  <ol className="mt-8 max-md:col-span-2 max-md:mt-0">
+                    {role.points.map((point, index) => (
+                      <FlowStep key={`${index}-${point}`} last={index === role.points.length - 1}>
+                        {highlight(point)}
+                      </FlowStep>
+                    ))}
+                  </ol>
+                )}
               </div>
-
-              {role.skills.length > 0 && (
-              <ul aria-label="Skills applied" className="mt-5 flex flex-wrap gap-2 max-md:col-span-2 max-md:mt-0 max-md:gap-1">
-                {role.skills.map((skill, index) => (
-                  <li
-                    key={skill}
-                    className={`pop-in inline-flex h-10 items-center gap-2 rounded-full bg-frame text-sm max-md:h-7 max-md:gap-1 max-md:text-xs font-semibold text-indigo transition-transform duration-200 hover:-translate-y-1 ${
-                      hasTechIcon(skill) ? "pl-2 pr-3.5" : "px-3.5"
-                    }`}
-                    style={{ animationDelay: `${180 + index * 45}ms` }}
-                  >
-                    {hasTechIcon(skill) && <TechIcon name={skill} sizeClassName="w-4 h-4 md:w-6 md:h-6" />}
-                    {skill}
-                  </li>
-                ))}
-              </ul>
-              )}
-
-              {role.points.length > 0 && (
-              <ol className="mt-8 max-md:col-span-2 max-md:mt-0">
-                {role.points.map((point, index) => (
-                  <FlowStep key={`${index}-${point}`} last={index === role.points.length - 1}>
-                    {highlight(point)}
-                  </FlowStep>
-                ))}
-              </ol>
-              )}
             </div>
-          </div>
+          )}
 
-          {(role.certificate || role.metrics.length > 0) && (
-          <div className="mt-10 grid grid-cols-2 items-center gap-10 max-md:mt-2 max-md:gap-3 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)]">
-            {role.certificate && (
-              <CertificateCard url={role.certificate} company={role.company} roleName={role.role} date={rangeLabel(role.start, role.end)} />
-            )}
-            {role.metrics.length > 0 && <Stamps metrics={role.metrics} />}
-          </div>
+          {layout === "certificate" && (
+            <>
+              <div className="grid gap-8 max-md:grid-cols-[150px_minmax(0,1fr)] max-md:gap-x-3 max-md:gap-y-3 md:grid-cols-[260px_minmax(0,1fr)] xl:grid-cols-[260px_minmax(0,1fr)_minmax(0,360px)] xl:gap-10">
+                <IdBadge item={role} accent={accent} name={name} portrait={portrait} />
+                <div className="min-w-0 self-center max-md:contents">
+                  <div className="min-w-0 self-center">
+                    <RoleHeading role={role} datesOnPhoneOnly />
+                  </div>
+                  <SkillChips skills={role.skills} hasTechIcon={hasTechIcon} className="mt-6 max-md:col-span-2 max-md:mt-0" />
+                </div>
+                <div className="col-span-2 self-center max-md:py-3 xl:col-span-1">
+                  <CertificateCard url={role.certificate} company={role.company} roleName={role.role} date={rangeLabel(role.start, role.end)} />
+                </div>
+              </div>
+              {role.points.length > 0 && (
+                <ul className="mt-12 grid gap-8 max-md:mt-6 max-md:gap-3 lg:grid-cols-3">
+                  {role.points.map((point, index) => (
+                    <li key={`${index}-${point}`} className="border-t-2 border-indigo pt-4 leading-relaxed max-md:pt-2 max-md:text-sm max-md:leading-snug">
+                      {highlight(point)}
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </>
+          )}
+
+          {layout === "folders" && (
+            <div className="grid items-center gap-10 max-md:gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)] lg:gap-14">
+              <div className="min-w-0">
+                <RoleHeading role={role} />
+                <SkillChips skills={role.skills} hasTechIcon={hasTechIcon} className="mt-6 max-md:mt-3" />
+                {role.points.length > 0 && (
+                  <ul className="mt-6 flex flex-col gap-3 text-lg leading-relaxed max-md:mt-3 max-md:gap-1.5 max-md:text-sm max-md:leading-snug">
+                    {role.points.map((point, index) => (
+                      <li key={`${index}-${point}`}>{highlight(point)}</li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+              <Folders items={role.metrics} />
+            </div>
           )}
         </Tile>
       </div>

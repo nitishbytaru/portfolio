@@ -89,21 +89,21 @@ export default function ExperienceEditor({ initial, sha, techOptions }: { initia
             <TechPicker label="Skills" hint="Shown as chips on the role and highlighted in “What I did”." options={techOptions} value={item.skills} onChange={(skills) => update(index, { skills })} />
 
             <fieldset>
-              <legend className="mb-2 text-sm font-semibold">Stamps</legend>
+              <legend className="mb-2 text-sm font-semibold">{item.kind === "freelance" ? "Project folders" : "Stamps (only shown on freelance roles, as folders)"}</legend>
               <div className="grid gap-2">
                 {item.metrics.map((metric, metricIndex) => (
                   <div key={metricIndex} className="grid grid-cols-[minmax(0,1fr)_auto] gap-2 rounded-xl bg-night-raised p-3 sm:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_10rem_auto] sm:items-end">
                     <TextField label="Label" value={metric.label} onChange={(label) => update(index, { metrics: replaceAt(item.metrics, metricIndex, { ...metric, label }) })} className="max-sm:col-span-2" />
                     <TextField label="Value" value={metric.value} onChange={(value) => update(index, { metrics: replaceAt(item.metrics, metricIndex, { ...metric, value }) })} className="max-sm:col-span-2" />
                     <Select label="Icon" value={metric.icon} options={METRIC_ICONS} onChange={(icon) => update(index, { metrics: replaceAt(item.metrics, metricIndex, { ...metric, icon }) })} />
-                    <button type="button" className={buttonClass.danger} aria-label="Remove stamp" onClick={() => update(index, { metrics: item.metrics.filter((_, i) => i !== metricIndex) })}>
+                    <button type="button" className={buttonClass.danger} aria-label={item.kind === "freelance" ? "Remove folder" : "Remove stamp"} onClick={() => update(index, { metrics: item.metrics.filter((_, i) => i !== metricIndex) })}>
                       <Trash2 className="h-4 w-4" aria-hidden="true" />
                     </button>
                   </div>
                 ))}
               </div>
               <button type="button" className={`${buttonClass.secondary} mt-2`} onClick={() => update(index, { metrics: [...item.metrics, { label: "", value: "", icon: "activity" }] })}>
-                <Plus className="h-4 w-4" aria-hidden="true" /> Add stamp
+                <Plus className="h-4 w-4" aria-hidden="true" /> {item.kind === "freelance" ? "Add folder" : "Add stamp"}
               </button>
             </fieldset>
 

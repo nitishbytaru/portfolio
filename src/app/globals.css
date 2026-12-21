@@ -351,36 +351,8 @@ h3 {
   }
 }
 
-/* Experience: passport stamps and the swinging ID badge */
-.stamp {
-  rotate: var(--tilt);
-}
-
+/* Experience: the swinging ID badge */
 @media (prefers-reduced-motion: no-preference) {
-  .stamp {
-    transition: rotate 0.3s ease-out, background-color 0.3s ease-out;
-  }
-
-  .stamp:hover {
-    rotate: 0deg;
-    background-color: rgb(255 255 255 / 0.45);
-  }
-
-  .stamps[data-state="waiting"] .stamp {
-    opacity: 0;
-  }
-
-  .stamps[data-state="in"] .stamp {
-    animation: stamp-in 0.34s cubic-bezier(0.3, 0, 0.3, 1) backwards;
-  }
-
-  @keyframes stamp-in {
-    from {
-      opacity: 0;
-      transform: scale(1.8);
-    }
-  }
-
   .badge-swing {
     animation: badge-swing 1.5s ease-in-out;
   }
