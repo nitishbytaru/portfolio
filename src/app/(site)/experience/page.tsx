@@ -3,8 +3,9 @@ import ExperienceBoard from "@/components/board/ExperienceBoard";
 import Wordmark from "@/components/board/Wordmark";
 import { getExperience, getKeywords, getProfile } from "@/lib/content";
 import { thisMonth } from "@/lib/layout";
+import { experienceSummary } from "@/lib/summaries";
 
-export const metadata: Metadata = { title: "Experience" };
+export const metadata: Metadata = { title: "Experience", description: experienceSummary() };
 
 export default function ExperiencePage() {
   const profile = getProfile();

@@ -31,6 +31,7 @@ This project is built using modern web technologies to ensure high performance, 
 - `src/lib/schema.ts`: The `zod` schema for every content file, shared by the build and the admin.
 - `src/lib/content.ts`: Reads and validates `content/` at build time and drops hidden items.
 - `src/lib/layout.ts`: Layouts calculated from data (experience ruler, skill grid, labels).
+- `src/lib/share-card.tsx`: Draws the link preview cards (X, LinkedIn, WhatsApp). Each public page's `opengraph-image.tsx` uses it, so new projects get a card on the next build.
 - `src/lib/server/`: Server-only code: sessions, GitHub commits, upload checks.
 - `src/components/board/`: Public UI. Components receive content as props.
 - `src/components/admin/`: The admin editors.

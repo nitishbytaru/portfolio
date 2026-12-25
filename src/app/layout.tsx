@@ -10,9 +10,12 @@ const archivo = Archivo({
   display: "swap",
 });
 
+const SITE_URL = "https://nitishbytaru.vercel.app";
+
 export function generateMetadata(): Metadata {
   const { name, seo } = getProfile();
   return {
+    metadataBase: new URL(SITE_URL),
     title: { default: seo.title, template: `%s - ${name}` },
     description: seo.description,
   };
