@@ -98,6 +98,10 @@ function getTechIconUrl(tech: string): { url: string } | null {
       return { url: "https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/supabase/supabase-original.svg" };
     case "postgresql":
       return { url: "https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/postgresql/postgresql-original.svg" };
+    case "graphql":
+      return { url: "https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/graphql/graphql-plain.svg" };
+    case "redis":
+      return { url: "https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/redis/redis-original.svg" };
     case "firebase":
       return { url: "https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/firebase/firebase-original.svg" };
     case "astro":

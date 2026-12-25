@@ -161,28 +161,31 @@
       "Tailwind CSS",
       "Node.js",
       "Express.js",
+      "GraphQL",
       "MongoDB",
+      "Redis",
       "Cloudinary"
     ],
     "features": [
       "Real-time private and group chats (EchoLink)",
-      "One public room with @mentions and images (EchoShout)",
-      "Short notes to one person, signed or anonymous (EchoMumble)",
+      "One public room with @mentions, images and optional anonymity (EchoShout)",
+      "55-character notes to one person, signed or anonymous (EchoMumble)",
       "Pin up to 4 Mumbles to your profile and collect likes",
       "Friend requests, user search and blocking",
       "Live notification badges for chats, Mumbles and friend requests",
-      "Neo-brutalist interface with light and dark themes",
-      "Responsive layout with a bottom navigation bar on phones"
+      "Retried messages are saved once, and missed ones load after a reconnect",
+      "Access checks on every chat, group and Mumble, and a limit on wrong passwords",
+      "Neo-brutalist interface with light and dark themes, on phones and desktops"
     ],
     "intro": [
-      "EchoRealm is a social web app with three ways to talk: EchoLink for private and group chats, EchoShout for one public room, and EchoMumble for short notes.",
-      "The client was migrated from Vite to the Next.js App Router with TypeScript, then redesigned in a neo-brutalist style with thick outlines, hard offset shadows, flat color, and light and dark themes."
+      "EchoRealm is a social web app with three ways to talk: EchoLink for private and group chats, EchoShout for one public room, and EchoMumble for 55-character notes.",
+      "Chat runs on a REST API and Socket.io, and each live connection only receives its own user's events. A profile loads with one GraphQL request instead of three REST requests. Redis counts login tries and can carry live events between servers, and the app keeps working if Redis is down."
     ],
-    "note": "Built with Next.js, React, TypeScript, Redux Toolkit and Tailwind CSS on the client, and Node.js, Express.js, MongoDB and Socket.io on the server.",
+    "note": "Covered by 62 automatic tests, 50 on the server and 12 on the client, including two servers sharing Redis. Docker Compose runs the project locally.",
     "technologiesUsed": {
       "Frontend": "Next.js, React.js, TypeScript, Redux Toolkit, Tailwind CSS, shadcn/ui",
-      "Backend": "Node.js, Express.js, JWT",
-      "Database": "MongoDB (via Mongoose)",
+      "Backend": "Node.js, Express.js (REST API), GraphQL (profiles), JWT",
+      "Database": "MongoDB (via Mongoose), Redis (login limits and live events)",
       "RealTime": "Socket.io",
       "File_Storage": "Cloudinary"
     },
